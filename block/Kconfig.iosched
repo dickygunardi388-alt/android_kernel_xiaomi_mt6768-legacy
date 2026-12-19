@@ -59,6 +59,9 @@ choice
 	config DEFAULT_DEADLINE
 		bool "Deadline" if IOSCHED_DEADLINE=y
 
+	config DEFAULT_MAPLE
+		bool "Maple" if IOSCHED_MAPLE=y
+
 	config DEFAULT_CFQ
 		bool "CFQ" if IOSCHED_CFQ=y
 
@@ -72,10 +75,15 @@ endchoice
 
 config DEFAULT_IOSCHED
 	string
+	default "maple" if DEFAULT_MAPLE
 	default "deadline" if DEFAULT_DEADLINE
 	default "cfq" if DEFAULT_CFQ
 	default "noop" if DEFAULT_NOOP
 	default "tripndroid" if DEFAULT_TRIPNDROID
+
+config IOSCHED_MAPLE
+	tristate "Maple I/O scheduler"
+	default y
 
 config MQ_IOSCHED_DEADLINE
 	tristate "MQ deadline I/O scheduler"
